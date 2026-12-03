@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-02T00:45:02",
+  "generated_at": "2026-12-03T05:55:49",
   "fuel": "b95",
-  "row_count": 1018,
+  "row_count": 1020,
   "station_count": 13,
   "stations": [
     {
@@ -95,13 +95,13 @@
       "station_key": "Alauša | Buivydiškių g. 5, Vilnius"
     },
     {
-      "day": "2026-12-02",
+      "day": "2026-12-03",
       "query": "Vilniaus g. 8, Grigiškės",
       "brand": "Alauša",
       "address": "Grigiškės, Vilniaus g. 8, 27101",
       "municipality": "Vilniaus m. sav.",
-      "b95": 1.659,
-      "updated_at": "2026-12-02T00:45:01",
+      "b95": 1.569,
+      "updated_at": "2026-12-03T05:55:49",
       "station_key": "Alauša | Grigiškės, Vilniaus g. 8, 27101"
     },
     {
@@ -115,13 +115,13 @@
       "station_key": "Alauša | Vilniaus g. 8, Grigiškės"
     },
     {
-      "day": "2026-12-02",
+      "day": "2026-12-03",
       "query": "Buivydiškių g. 5, Vilnius",
       "brand": "Alauša",
       "address": "Vilnius, Buivydiškių g. 5, 07171",
       "municipality": "Vilniaus m. sav.",
-      "b95": 1.659,
-      "updated_at": "2026-12-02T00:45:01",
+      "b95": 1.569,
+      "updated_at": "2026-12-03T05:55:49",
       "station_key": "Alauša | Vilnius, Buivydiškių g. 5, 07171"
     },
     {
@@ -10394,6 +10394,26 @@
       "municipality": "Vilniaus m. sav.",
       "b95": 1.659,
       "updated_at": "2026-12-02T00:45:01",
+      "station_key": "Alauša | Vilnius, Buivydiškių g. 5, 07171"
+    },
+    {
+      "day": "2026-12-03",
+      "query": "Vilniaus g. 8, Grigiškės",
+      "brand": "Alauša",
+      "address": "Grigiškės, Vilniaus g. 8, 27101",
+      "municipality": "Vilniaus m. sav.",
+      "b95": 1.569,
+      "updated_at": "2026-12-03T05:55:49",
+      "station_key": "Alauša | Grigiškės, Vilniaus g. 8, 27101"
+    },
+    {
+      "day": "2026-12-03",
+      "query": "Buivydiškių g. 5, Vilnius",
+      "brand": "Alauša",
+      "address": "Vilnius, Buivydiškių g. 5, 07171",
+      "municipality": "Vilniaus m. sav.",
+      "b95": 1.569,
+      "updated_at": "2026-12-03T05:55:49",
       "station_key": "Alauša | Vilnius, Buivydiškių g. 5, 07171"
     }
   ]
