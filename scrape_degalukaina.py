@@ -3,7 +3,8 @@
 Scrape fuel prices from degalukaina.lt for selected gas station addresses.
 
 Fast/simple approach: degalukaina.lt renders the fuel-price table directly in the
-homepage HTML, so this script only downloads the page and parses table rows.
+homepage HTML, paginated at ~40 stations per page (/?page=N), so this script
+downloads every page and parses the table rows from each.
 No Selenium/browser/API needed.
 
 Parser notes:
@@ -30,6 +31,7 @@ import json
 import re
 import sqlite3
 import sys
+import time
 import unicodedata
 import urllib.request
 from datetime import date, datetime
@@ -37,6 +39,9 @@ from typing import Dict, List, Optional
 
 URL = "https://degalukaina.lt/"
 DB_PATH = "fuel_prices.db"
+
+MAX_PAGES = 50
+PAGE_DELAY_SECONDS = 0.3
 
 DEFAULT_STATIONS = [
     "Buivydiškių g. 5, Vilnius",
@@ -60,6 +65,46 @@ def fetch_html(url: str = URL) -> str:
     )
     with urllib.request.urlopen(req, timeout=20) as resp:
         return resp.read().decode("utf-8", "replace")
+
+
+def page_url(page: int) -> str:
+    return URL if page <= 1 else f"{URL}?page={page}"
+
+
+def last_page_number(page_html: str) -> int:
+    """Highest page number linked from the pagination nav (1 if none)."""
+    nav_match = re.search(
+        r'<nav\b[^>]*\bid=["\']pagination["\'][^>]*>(.*?)</nav>',
+        page_html,
+        flags=re.I | re.S,
+    )
+    scope = nav_match.group(1) if nav_match else page_html
+    pages = [int(n) for n in re.findall(r"[?&](?:amp;)?page=(\d+)", html.unescape(scope))]
+    return min(max(pages), MAX_PAGES) if pages else 1
+
+
+def fetch_all_rows() -> List[Dict[str, object]]:
+    """Download every paginated homepage table and parse all station rows.
+
+    degalukaina.lt used to render every station on the homepage; it now
+    paginates (~40 rows per page, /?page=N), so a single fetch only sees
+    the first page and misses most configured stations. Rows are
+    de-duplicated in case ordering shifts between page requests.
+    """
+    first_page = fetch_html(page_url(1))
+    rows = parse_rows(first_page)
+    for page in range(2, last_page_number(first_page) + 1):
+        time.sleep(PAGE_DELAY_SECONDS)
+        rows.extend(parse_rows(fetch_html(page_url(page))))
+
+    seen = set()
+    unique_rows = []
+    for row in rows:
+        key = (row.get("brand"), row.get("address"), row.get("municipality"))
+        if key not in seen:
+            seen.add(key)
+            unique_rows.append(row)
+    return unique_rows
 
 
 def strip_tags(s: str) -> str:
@@ -373,8 +418,7 @@ def main() -> int:
         return 0
 
     queries = get_queries(args.stations, args.station)
-    page = fetch_html()
-    rows = parse_rows(page)
+    rows = fetch_all_rows()
     results = b95_only(find_stations(rows, queries))
 
     if not args.no_save and results:
