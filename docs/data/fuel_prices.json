@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-16T01:45:35",
+  "generated_at": "2026-12-16T16:30:11",
   "fuel": "b95",
-  "row_count": 1060,
+  "row_count": 1061,
   "station_count": 13,
   "stations": [
     {
@@ -100,8 +100,8 @@
       "brand": "Alauša",
       "address": "Grigiškės, Vilniaus g. 8, 27101",
       "municipality": "Vilniaus m. sav.",
-      "b95": 1.699,
-      "updated_at": "2026-12-16T01:45:35",
+      "b95": 1.529,
+      "updated_at": "2026-12-16T16:30:11",
       "station_key": "Alauša | Grigiškės, Vilniaus g. 8, 27101"
     },
     {
@@ -120,8 +120,8 @@
       "brand": "Alauša",
       "address": "Vilnius, Buivydiškių g. 5, 07171",
       "municipality": "Vilniaus m. sav.",
-      "b95": 1.699,
-      "updated_at": "2026-12-16T01:45:35",
+      "b95": 1.529,
+      "updated_at": "2026-12-16T16:30:11",
       "station_key": "Alauša | Vilnius, Buivydiškių g. 5, 07171"
     },
     {
@@ -130,8 +130,8 @@
       "brand": "Neste",
       "address": "Vilnius, Geležinio Vilko g. 63, 08104",
       "municipality": "Vilniaus m. sav.",
-      "b95": 1.729,
-      "updated_at": "2026-12-16T01:45:35",
+      "b95": 1.644,
+      "updated_at": "2026-12-16T16:30:11",
       "station_key": "Neste | Vilnius, Geležinio Vilko g. 63, 08104"
     },
     {
@@ -140,8 +140,8 @@
       "brand": "Neste",
       "address": "Vilnius, Justiniškių g. 14B, 05131",
       "municipality": "Vilniaus m. sav.",
-      "b95": 1.699,
-      "updated_at": "2026-12-16T01:45:35",
+      "b95": 1.644,
+      "updated_at": "2026-12-16T16:30:11",
       "station_key": "Neste | Vilnius, Justiniškių g. 14B, 05131"
     },
     {
@@ -150,8 +150,8 @@
       "brand": "Neste",
       "address": "Vilnius, Molėtų pl. 8, 08426",
       "municipality": "Vilniaus m. sav.",
-      "b95": 1.669,
-      "updated_at": "2026-12-16T01:45:35",
+      "b95": 1.599,
+      "updated_at": "2026-12-16T16:30:11",
       "station_key": "Neste | Vilnius, Molėtų pl. 8, 08426"
     },
     {
@@ -160,8 +160,8 @@
       "brand": "Neste",
       "address": "Vilnius, Rygos g. 2, 05259",
       "municipality": "Vilniaus m. sav.",
-      "b95": 1.679,
-      "updated_at": "2026-12-16T01:45:35",
+      "b95": 1.629,
+      "updated_at": "2026-12-16T16:30:11",
       "station_key": "Neste | Vilnius, Rygos g. 2, 05259"
     },
     {
@@ -205,13 +205,13 @@
       "station_key": "Neste Lietuva | Rygos g. 2, Vilnius"
     },
     {
-      "day": "2026-12-14",
+      "day": "2026-12-16",
       "query": "Rygos g. 2, Vilnius",
       "brand": "Saurida",
       "address": "Vilnius, Rygos g. 2, 05264",
       "municipality": "Vilniaus m. sav.",
       "b95": null,
-      "updated_at": "2026-12-14T23:57:37",
+      "updated_at": "2026-12-16T16:30:11",
       "station_key": "Saurida | Vilnius, Rygos g. 2, 05264"
     }
   ],
@@ -10762,8 +10762,8 @@
       "brand": "Alauša",
       "address": "Grigiškės, Vilniaus g. 8, 27101",
       "municipality": "Vilniaus m. sav.",
-      "b95": 1.699,
-      "updated_at": "2026-12-16T01:45:35",
+      "b95": 1.529,
+      "updated_at": "2026-12-16T16:30:11",
       "station_key": "Alauša | Grigiškės, Vilniaus g. 8, 27101"
     },
     {
@@ -10772,8 +10772,8 @@
       "brand": "Alauša",
       "address": "Vilnius, Buivydiškių g. 5, 07171",
       "municipality": "Vilniaus m. sav.",
-      "b95": 1.699,
-      "updated_at": "2026-12-16T01:45:35",
+      "b95": 1.529,
+      "updated_at": "2026-12-16T16:30:11",
       "station_key": "Alauša | Vilnius, Buivydiškių g. 5, 07171"
     },
     {
@@ -10782,8 +10782,8 @@
       "brand": "Neste",
       "address": "Vilnius, Geležinio Vilko g. 63, 08104",
       "municipality": "Vilniaus m. sav.",
-      "b95": 1.729,
-      "updated_at": "2026-12-16T01:45:35",
+      "b95": 1.644,
+      "updated_at": "2026-12-16T16:30:11",
       "station_key": "Neste | Vilnius, Geležinio Vilko g. 63, 08104"
     },
     {
@@ -10792,8 +10792,8 @@
       "brand": "Neste",
       "address": "Vilnius, Justiniškių g. 14B, 05131",
       "municipality": "Vilniaus m. sav.",
-      "b95": 1.699,
-      "updated_at": "2026-12-16T01:45:35",
+      "b95": 1.644,
+      "updated_at": "2026-12-16T16:30:11",
       "station_key": "Neste | Vilnius, Justiniškių g. 14B, 05131"
     },
     {
@@ -10802,8 +10802,8 @@
       "brand": "Neste",
       "address": "Vilnius, Molėtų pl. 8, 08426",
       "municipality": "Vilniaus m. sav.",
-      "b95": 1.669,
-      "updated_at": "2026-12-16T01:45:35",
+      "b95": 1.599,
+      "updated_at": "2026-12-16T16:30:11",
       "station_key": "Neste | Vilnius, Molėtų pl. 8, 08426"
     },
     {
@@ -10812,9 +10812,19 @@
       "brand": "Neste",
       "address": "Vilnius, Rygos g. 2, 05259",
       "municipality": "Vilniaus m. sav.",
-      "b95": 1.679,
-      "updated_at": "2026-12-16T01:45:35",
+      "b95": 1.629,
+      "updated_at": "2026-12-16T16:30:11",
       "station_key": "Neste | Vilnius, Rygos g. 2, 05259"
+    },
+    {
+      "day": "2026-12-16",
+      "query": "Rygos g. 2, Vilnius",
+      "brand": "Saurida",
+      "address": "Vilnius, Rygos g. 2, 05264",
+      "municipality": "Vilniaus m. sav.",
+      "b95": null,
+      "updated_at": "2026-12-16T16:30:11",
+      "station_key": "Saurida | Vilnius, Rygos g. 2, 05264"
     }
   ]
 }
