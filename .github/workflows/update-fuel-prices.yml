@@ -22,10 +22,18 @@ jobs:
           python-version: "3.12"
 
       - name: Scrape configured stations
-        run: python3 scrape_degalukaina.py --db fuel_prices.db
+        # Chains often report no prices on holidays. Tolerate that for up to 7 days,
+        # then fail, because a longer gap means the site or the addresses changed.
+        run: python3 scrape_degalukaina.py --db fuel_prices.db --max-gap-days 7
 
       - name: Export static JSON for GitHub Pages
-        run: python3 export_fuel_history.py --db fuel_prices.db --output docs/data/fuel_prices.json
+        # Skip when nothing was saved, so "Last generated" does not look fresh.
+        run: |
+          if git diff --quiet -- fuel_prices.db; then
+            echo "No new prices; keeping the existing export."
+          else
+            python3 export_fuel_history.py --db fuel_prices.db --output docs/data/fuel_prices.json
+          fi
 
       - name: Commit updated data
         uses: stefanzweifel/git-auto-commit-action@v5

@@ -364,6 +364,18 @@ def save_history(rows: List[Dict[str, object]], db_path: str = DB_PATH, day: Opt
         con.close()
 
 
+def days_since_last_save(db_path: str = DB_PATH) -> Optional[int]:
+    """Days since the newest saved history row, or None if there is no history."""
+    con = sqlite3.connect(db_path)
+    try:
+        last_day = con.execute("SELECT MAX(day) FROM fuel_prices").fetchone()[0]
+    except sqlite3.OperationalError:  # table does not exist yet
+        return None
+    finally:
+        con.close()
+    return (date.today() - date.fromisoformat(last_day)).days if last_day else None
+
+
 def print_history(db_path: str = DB_PATH) -> int:
     con = sqlite3.connect(db_path)
     con.row_factory = sqlite3.Row
@@ -409,6 +421,14 @@ def main() -> int:
     parser.add_argument("--no-save", action="store_true", help="Only print current B95 prices; do not save history")
     parser.add_argument("--history", action="store_true", help="Print saved B95 price history from the DB and exit")
     parser.add_argument("--date", help="Override history date as YYYY-MM-DD, mostly useful for testing/backfills")
+    parser.add_argument(
+        "--max-gap-days",
+        type=int,
+        default=0,
+        metavar="N",
+        help="Exit 0 when the site lists none of the stations, as long as the last saved "
+        "price is at most N days old (chains do not report on holidays). Default: 0, always fail",
+    )
     parser.add_argument("--json", action="store_true", help="Output current B95 results as JSON")
     parser.add_argument("--csv", action="store_true", help="Output current B95 results as CSV")
     args = parser.parse_args()
@@ -424,6 +444,16 @@ def main() -> int:
     if not args.no_save and results:
         saved = save_history(results, db_path=args.db, day=args.date)
         print(f"Saved {saved} B95 row(s) to {args.db}", file=sys.stderr)
+
+    if not results and rows and args.max_gap_days > 0:
+        gap = days_since_last_save(args.db)
+        if gap is not None and gap <= args.max_gap_days:
+            # "::warning::" shows up as an annotation on the GitHub Actions run.
+            print(
+                f"::warning::None of the configured stations are among the {len(rows)} listed on {URL} "
+                f"today. Nothing saved; last saved price is {gap} day(s) old (limit {args.max_gap_days})."
+            )
+            return 0
 
     if args.json:
         print(json.dumps(results, ensure_ascii=False, indent=2))
